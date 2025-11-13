@@ -2,7 +2,7 @@
  * @file plib_max6627.c
  * @brief Pilote pour le MAX6927 (capteur de température)
  * @author Ramiro Najera
- * @version 1.0.3
+ * @version 1.0.4
  * @date 2025-04-24
  * @copyright Copyright (c) 2025
  */
@@ -59,6 +59,34 @@ void MAX6627_UpdateTemperature(MAX6627_t* obj)
 
     // Update temperature vlaue in float
     obj->temperature = convertedTemperature.IntValue * MAX6627_TEMP_COEFF;
+}
+
+unsigned char MAX6627_CheckChipConnection(SPI_t *spi)
+{
+    unsigned char rawData[2];
+    // Read raw register of temperature
+    MAX6627_ReadTemperatureReg(spi, rawData);
+    // Check raw data and return error code
+    if((rawData[0] == 0xFF && rawData[1] == 0xFF) || (rawData[0] == 0x00 && rawData[1] == 0x00))
+        return 1;
+    else
+        return 0;
+}
+
+unsigned char MAX6627_CheckListConnection(SPI_t *spiList, unsigned char size)
+{
+    unsigned int errorCode = 0;
+    // Check max size: return error code
+    if(size > 16)
+        return 0xFF;
+    // Check connection of each module
+    for(unsigned char i = 0; i < size; i++)
+    {
+        if(MAX6627_CheckChipConnection(&spiList[i]))
+            SET_FLAG_BIT(errorCode, i);
+    }
+    // Return error code
+    return errorCode;
 }
 
 float MAX6627_GetTemperature(MAX6627_t* obj)

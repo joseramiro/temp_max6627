@@ -1,14 +1,14 @@
-#ifndef PLIB_MAX6627_SPI_H
-#define PLIB_MAX6627_SPI_H
-
 /**
  * @file plib_max6627_spi.h
  * @brief Pilote SPI pour le MAX6927 (capteur de température)
  * @author Ramiro Najera
- * @version 1.0.3
+ * @version 1.0.4
  * @date 2025-04-24
  * @copyright Copyright (c) 2025
  */
+
+#ifndef PLIB_MAX6627_SPI_H
+#define PLIB_MAX6627_SPI_H
 
 #include "libs/common_c_libs/plib_comm_struct.h"
 

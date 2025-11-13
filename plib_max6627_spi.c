@@ -2,7 +2,7 @@
  * @file plib_max6627_spi.c
  * @brief Pilote SPI pour le MAX6927 (capteur de température)
  * @author Ramiro Najera
- * @version 1.0.3
+ * @version 1.0.4
  * @date 2025-04-24
  * @copyright Copyright (c) 2025
  */

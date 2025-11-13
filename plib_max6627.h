@@ -5,7 +5,7 @@
  * @file plib_max6627.h
  * @brief Pilote pour le MAX6927 (capteur de température)
  * @author Ramiro Najera
- * @version 1.0.3
+ * @version 1.0.4
  * @date 2025-04-24
  * @copyright Copyright (c) 2025
  */
@@ -63,6 +63,20 @@ void MAX6627_ReadTemperatureReg(SPI_t *spi, unsigned char* readData);
  * @param obj Module du capteur de température MAX6627
  */
 void MAX6627_UpdateTemperature(MAX6627_t* obj);
+
+/**
+ * @brief Vérifie la connnexion SPI avec le capteur MAX6627
+ * @param spi Configuration de la communication SPI
+ * @return unsigned char Code d'erreur (0 ok, 1 erreur)
+ */
+unsigned char MAX6627_CheckChipConnection(SPI_t *spi);
+
+/**
+ * @brief Vérifie la connnexion SPI avec une liste de capteurs MAX6627 (taille max 16)
+ * @param spiList Liste de configuration de la communication SPI
+ * @return unsigned int Code d'erreur (bitmap de modules de la liste. voir MAX6627_CheckChipConnection)
+ */
+unsigned char MAX6627_CheckListConnection(SPI_t *spiList, unsigned char size);
 
 /**
  * @brief Retourne la valeur de température
