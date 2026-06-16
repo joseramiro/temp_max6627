@@ -10,6 +10,7 @@
  * @copyright Copyright (c) 2025
  */
 
+#include <stdint.h>
 #include "libs/common_c_libs/plib_comm_struct.h"
 #include "libs/common_c_libs/plib_data_struct.h"
 
@@ -32,7 +33,7 @@
 typedef struct
 {
     /** @brief Identifiant du module */
-    unsigned char id;
+    uint8_t id;
     /** @brief Temperature du capteur */
     float temperature;
     /** @brief Configuration de la communication SPI */
@@ -40,23 +41,11 @@ typedef struct
 }MAX6627_t;
 
 /**
- * @brief Démarre une transmission SPI avec le module MAX6627.
- * @param spi Pointeur vers la configuration SPI utilisée pour la communication.
- */
-void MAX6627_StartTranmission(SPI_t *spi);
-
-/**
- * @brief Termine une transmission SPI avec le module MAX6627.
- * @param spi Pointeur vers la configuration SPI utilisée pour la communication.
- */
-void MAX6627_EndTranmission(SPI_t *spi);
-
-/**
  * @brief Lit la température du campteur MAX6627
  * @param spi Configuration de la communication SPI
  * @param readData Température lue
  */
-void MAX6627_ReadTemperatureReg(SPI_t *spi, unsigned char* readData);
+void MAX6627_ReadTemperatureReg(SPI_t *spi, uint8_t* readData);
 
 /**
  * @brief Lit la température du capteur et met à jour la variable de température

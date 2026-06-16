@@ -9,26 +9,17 @@
 
 #include <string.h>
 #include "plib_max6627.h"
-#include "plib_max6627_spi.h"
 
-void MAX6627_StartTranmission(SPI_t *spi)
-{
-    if(spi->pinEN.Clear != NULL)
-        spi->pinEN.Clear();
-    if(spi->pinCS.Clear != NULL) 
-        spi->pinCS.Clear();
-}
+// Static functions
 
-void MAX6627_EndTranmission(SPI_t *spi)
-{
-    if(spi->pinCS.Set != NULL)
-        spi->pinCS.Set();
-    if(spi->pinEN.Set != NULL)
-        spi->pinEN.Set();
-}
+static void MAX6627_Read_Byte(SPI_t *spi, uint8_t* data);
+static void MAX6627_Read_Buffer(SPI_t *spi, uint8_t* data, uint16_t size);
+static void MAX6627_StartTranmission(SPI_t *spi);
+static void MAX6627_EndTranmission(SPI_t *spi);
 
-// Basic functions
-void MAX6627_ReadTemperatureReg(SPI_t *spi, unsigned char* readData)
+// Public API
+
+void MAX6627_ReadTemperatureReg(SPI_t *spi, uint8_t* readData)
 {
     // Start tranmission
     MAX6627_StartTranmission(spi);
@@ -40,7 +31,7 @@ void MAX6627_ReadTemperatureReg(SPI_t *spi, unsigned char* readData)
 
 void MAX6627_UpdateTemperature(MAX6627_t* obj)
 {
-    unsigned char rawTemperature[2];
+    uint8_t rawTemperature[2];
     union IntUsCharUnion convertedTemperature;
 
     // Read raw register
@@ -64,4 +55,36 @@ void MAX6627_UpdateTemperature(MAX6627_t* obj)
 float MAX6627_GetTemperature(MAX6627_t* obj)
 {
     return obj->temperature;
+}
+
+// Static functions
+
+static void MAX6627_Read_Byte(SPI_t *spi, uint8_t* data)
+{
+    if(spi->Read)
+        spi->Read(data, 1);
+}
+
+static void MAX6627_Read_Buffer(SPI_t *spi, uint8_t* data, uint16_t size)
+{
+    for(uint8_t i = 0; i < size; i++)
+    {
+        MAX6627_Read_Byte(spi, &data[i]);
+    } 
+}
+
+static void MAX6627_StartTranmission(SPI_t *spi)
+{
+    if(spi->pinEN.Clear != NULL)
+        spi->pinEN.Clear();
+    if(spi->pinCS.Clear != NULL) 
+        spi->pinCS.Clear();
+}
+
+static void MAX6627_EndTranmission(SPI_t *spi)
+{
+    if(spi->pinCS.Set != NULL)
+        spi->pinCS.Set();
+    if(spi->pinEN.Set != NULL)
+        spi->pinEN.Set();
 }
