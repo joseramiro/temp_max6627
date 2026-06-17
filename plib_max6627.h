@@ -12,7 +12,7 @@
 
 #include <stdint.h>
 #include "libs/common_c_libs/plib_comm_struct.h"
-#include "libs/common_c_libs/plib_data_struct.h"
+#include "libs/plib_data_struct/plib_data_struct.h"
 
 /** @brief Taille du registre de température */
 #define MAX6627_TEMP_REG_SIZE   2
